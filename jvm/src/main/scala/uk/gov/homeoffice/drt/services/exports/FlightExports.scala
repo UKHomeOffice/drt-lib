@@ -11,6 +11,7 @@ import uk.gov.homeoffice.drt.ports.SplitRatiosNs.SplitSources.{
   TerminalAverage
 }
 import uk.gov.homeoffice.drt.splits.ApiSplitsToSplitRatio
+import uk.gov.homeoffice.drt.services.AirportInfoService
 import uk.gov.homeoffice.drt.time.MilliDate.MillisSinceEpoch
 import uk.gov.homeoffice.drt.time.SDate
 import uk.gov.homeoffice.drt.time.TimeZoneHelper.europeLondonTimeZone
@@ -24,6 +25,7 @@ object FlightExports {
         arrival.flightCodeString,
         arrival.Terminal.toString,
         arrival.Origin.toString,
+        AirportInfoService.airportInfo(arrival.Origin).map(_.country).getOrElse("Unknown"),
         arrival.Gate.getOrElse("") + "/" + arrival.Stand.getOrElse(""),
         arrival.displayStatus.description,
         millisToLocalDateTimeString(arrival.Scheduled),

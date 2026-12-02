@@ -11,6 +11,7 @@ object ArrivalExportHeadings {
     "IATA",
     "Terminal",
     "Origin",
+    "Country",
     "Gate/Stand",
     "Status",
     "Scheduled",
