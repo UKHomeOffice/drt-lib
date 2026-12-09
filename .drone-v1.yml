@@ -114,10 +114,10 @@ steps:
     resources:
       limits:
         cpu: 1000
-        memory: 1024Mi
+        memory: 2048Mi
     commands:
       - ls -lah trivy-scan
-      - trivy fs --scanners vuln trivy-scan
+      - trivy fs --no-progress --scanners vuln trivy-scan
     environment:
       TRIVY_CACHE_DIR: /tmp/trivy-cache
     when:
