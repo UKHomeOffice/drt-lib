@@ -126,6 +126,6 @@ object Bhx extends AirportConfigLike {
     ),
     feedSources = Seq(ApiFeedSource, LiveBaseFeedSource, LiveFeedSource, AclFeedSource),
     flexedQueues = Set(EeaDesk, NonEeaDesk),
-    desksByTerminal = Map[Terminal, Int](T1 -> 9, T2 -> 7)
+    desksByTerminal = Map[Terminal, Int](T1 -> 8, T2 -> 7)
   )
 }
