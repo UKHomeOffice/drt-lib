@@ -10,7 +10,7 @@ platform:
 steps:
   - name: Unit tests
     pull: if-not-exists
-    image: quay.io/ukhomeofficedigital/scala-sbt-nodejs:v1.4.0-debian12-jdk17-node20
+    image: quay.io/ukhomeofficedigital/scala-sbt-nodejs:v2.0.0-debian12-jdk17-node22.23.5
     commands:
       - /root/entrypoint.sh
       - sbt --error +test
@@ -25,7 +25,7 @@ steps:
 
   - name: Code coverage report
     pull: if-not-exists
-    image: quay.io/ukhomeofficedigital/scala-sbt-nodejs:v1.4.0-debian12-jdk17-node20
+    image: quay.io/ukhomeofficedigital/scala-sbt-nodejs:v2.0.0-debian12-jdk17-node22.23.5
     commands:
       - /root/entrypoint.sh
       - rm -rf target project/target .scoverage
@@ -43,7 +43,7 @@ steps:
 
   - name: Build library
     pull: if-not-exists
-    image: quay.io/ukhomeofficedigital/scala-sbt-nodejs:v1.4.0-debian12-jdk17-node20
+    image: quay.io/ukhomeofficedigital/scala-sbt-nodejs:v2.0.0-debian12-jdk17-node22.23.5
     commands:
       - /root/entrypoint.sh
       - sbt -debug +compile
@@ -59,7 +59,7 @@ steps:
 
   - name: Publish library
     pull: if-not-exists
-    image: quay.io/ukhomeofficedigital/scala-sbt-nodejs:v1.4.0-debian12-jdk17-node20
+    image: quay.io/ukhomeofficedigital/scala-sbt-nodejs:v2.0.0-debian12-jdk17-node22.23.5
     commands:
       - /root/entrypoint.sh
       - sbt +publish
@@ -75,7 +75,7 @@ steps:
 
   - name: Scapegoat
     pull: if-not-exists
-    image: quay.io/ukhomeofficedigital/scala-sbt-nodejs:v1.4.0-debian12-jdk17-node20
+    image: quay.io/ukhomeofficedigital/scala-sbt-nodejs:v2.0.0-debian12-jdk17-node22.23.5
     commands:
       - /root/entrypoint.sh
       - sbt scapegoat | true
@@ -92,7 +92,7 @@ steps:
 
   - name: Generate sbt lock
     pull: if-not-exists
-    image: quay.io/ukhomeofficedigital/scala-sbt-nodejs:v1.4.0-debian12-jdk17-node20
+    image: quay.io/ukhomeofficedigital/scala-sbt-nodejs:v2.0.0-debian12-jdk17-node22.23.5
     commands:
       - /root/entrypoint.sh
       - sbt dependencyLockWrite
@@ -106,7 +106,7 @@ steps:
       event:
         - push
     depends_on:
-      - Publish library
+      - Scapegoat
 
   - name: Trivy scan
     pull: Always
@@ -114,10 +114,10 @@ steps:
     resources:
       limits:
         cpu: 1000
-        memory: 1024Mi
+        memory: 2048Mi
     commands:
       - ls -lah trivy-scan
-      - trivy fs --scanners vuln trivy-scan
+      - trivy fs --no-progress --scanners vuln trivy-scan
     environment:
       TRIVY_CACHE_DIR: /tmp/trivy-cache
     when:
